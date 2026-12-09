@@ -1,0 +1,19 @@
+{
+  "_comment": "发版只改这个文件。status: coming=即将开放 / available=可下载 / store=已上架(手机打开自动跳商店)",
+  "android": {
+    "status": "available",
+    "channel": "官网 APK",
+    "version": "3.2.0",
+    "size": "750 MB",
+    "updated": "2026-11-03",
+    "url": "packages/kele-android.apk"
+  },
+  "ios": {
+    "status": "available",
+    "channel": "官网 IPA",
+    "version": "3.2.0 (41)",
+    "size": "472 MB",
+    "updated": "2026-11-28",
+    "url": "packages/kele-ios-3.2.0-41.ipa"
+  }
+}
