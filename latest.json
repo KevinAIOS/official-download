@@ -1,7 +1,12 @@
 {
   "_comment": "发版只改这个文件。status: coming=即将开放 / available=可下载 / store=已上架(手机打开自动跳商店)",
   "android": {
-    "status": "coming"
+    "status": "available",
+    "channel": "官网 APK",
+    "version": "3.2.0",
+    "size": "750 MB",
+    "updated": "2026-11-03",
+    "url": "https://github.com/KevinAIOS/official-download/releases/download/android-3.2.0-20261103/kele-android.apk"
   },
   "ios": {
     "status": "coming"
