@@ -121,7 +121,11 @@
   .big.line:hover { background: rgba(0,0,0,.04); }
   .big.off { background: var(--fill); color: var(--sub); cursor: default; }  /* 灰底 = 次要 */
   .big-meta { margin-top: 8px; font-size: 13px; color: var(--faint); text-align: center; font-variant-numeric: tabular-nums; }
-  #plats { margin-bottom: 36px; }
+  #plats { margin-bottom: 24px; }
+  .meta-steps { margin-bottom: 24px; color: var(--sub); font-size: 14px; line-height: 1.65; }
+  .meta-steps summary { cursor: pointer; color: var(--brand); font-weight: 500; }
+  .meta-steps ol { margin: 12px 0 0; padding-left: 1.4em; list-style: decimal; }
+  .meta-steps li + li { margin-top: 6px; }
   .dl-left .scan { margin-top: auto; display: flex; gap: 18px; align-items: center; padding-top: 22px; border-top: 1px solid var(--line); }
   .scan .qr { width: 96px; height: 96px; padding: 8px; background: #fff; border-radius: 14px; border: 1px solid var(--line); flex: none; }
   .scan .qr img { width: 100%; height: 100%; display: block; }
@@ -278,8 +282,16 @@
   <div class="wrap dl-card">
     <div class="dl-left">
       <h2 id="dl-title">AIOS Hub App</h2>
-      <p>下载最新版 AIOS Hub，连接你的 AI 眼镜。</p>
+      <p>连接 Meta 眼镜目前仅限受邀用户。请先接受 Meta 测试邀请，再用同一账号在 Meta AI 中配对眼镜。</p>
       <div id="plats"></div>
+      <details class="meta-steps">
+        <summary>首次连接 Meta 眼镜</summary>
+        <ol>
+          <li>打开 Meta AI，确认眼镜已连接。</li>
+          <li>在可乐点「连一副眼镜」，选择 Meta 系列，按提示授权 AIOS Hub。</li>
+          <li>如提示更新，请在 Meta AI 的设备设置里打开「应用」→「AIOS Hub」，安装更新后回到可乐连接。</li>
+        </ol>
+      </details>
       <div class="scan">
         <div class="qr"><img src="qr.svg" alt="下载页二维码"></div>
         <div><b>在电脑上浏览？</b><span>用手机扫码打开本页，<br>会自动显示你手机对应的版本。</span></div>
@@ -360,6 +372,7 @@
       btn = key === 'ios'
         ? `<a class="big ${cls}" href="${esc(p.url)}"><svg><use href="#i-apple"/></svg>在 TestFlight 中安装</a>`
         : `<a class="big ${cls}" href="${esc(p.url)}"><svg><use href="#i-cloud"/></svg>下载 Android APK${p.version ? `（${esc(p.version)}）` : ''}</a>`;
+      if (key === 'ios') btn += '<p class="big-meta">请先从 App Store 安装 TestFlight，再点上方按钮加入测试。</p>';
       const m = meta(p); if (m) btn += `<p class="big-meta">${m}</p>`;
     } else {
       btn = `<span class="big off" role="status">${key === 'ios' ? 'iPhone' : 'Android'} 版即将开放</span>`;

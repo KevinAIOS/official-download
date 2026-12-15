@@ -5,10 +5,13 @@
     "channel": "官网 APK",
     "version": "3.2.0",
     "size": "750 MB",
-    "updated": "2026-11-03",
-    "url": "https://github.com/KevinAIOS/official-download/releases/download/android-3.2.0-20261103/kele-android.apk"
+    "updated": "2026-12-16",
+    "url": "https://github.com/KevinAIOS/official-download/releases/download/android-3.2.0-meta-20261215/kele-android.apk"
   },
   "ios": {
-    "status": "coming"
+    "status": "available",
+    "channel": "TestFlight",
+    "version": "3.2.0",
+    "url": "https://testflight.apple.com/join/GkUwRXNy"
   }
 }
