@@ -11,7 +11,8 @@
   "ios": {
     "status": "available",
     "channel": "TestFlight",
-    "version": "3.2.0",
-    "url": "https://testflight.apple.com/join/GkUwRXNy"
+    "version": "3.2.0 (44)",
+    "url": "https://testflight.apple.com/join/GkUwRXNy",
+    "updated": "2026-12-16"
   }
 }
