@@ -11,8 +11,12 @@
   "ios": {
     "status": "available",
     "channel": "TestFlight",
-    "version": "3.2.0 (45)",
+    "version": "3.2.0 (53)",
     "url": "https://testflight.apple.com/join/GkUwRXNy",
-    "updated": "2026-12-16"
+    "updated": "2026-12-17"
+  },
+  "iosStore": {
+    "status": "coming",
+    "url": ""
   }
 }
