@@ -363,16 +363,17 @@
   const ready = p => (p.status === 'available' || p.status === 'store') && p.url;
 
   function block(key, p, primary) {
-    const label = key === 'ios' ? 'IPHONE' : 'ANDROID';
+    const label = key === 'ios' ? (p.status === 'store' ? 'IPHONE · 正式版' : 'IPHONE · 先锋体验版') : 'ANDROID';
     const cls = primary ? 'brand' : 'line';
     let btn;
     if (p.status === 'store' && p.url) {
       btn = `<a class="big ${cls}" href="${esc(p.url)}">${key === 'ios' ? '<svg><use href="#i-apple"/></svg>在 App Store 下载' : '前往应用市场下载'}</a>`;
+      if (key === 'ios') btn += '<p class="big-meta">通过 Wi-Fi 传输眼镜画面</p>';
     } else if (ready(p)) {
       btn = key === 'ios'
         ? `<a class="big ${cls}" href="${esc(p.url)}"><svg><use href="#i-apple"/></svg>在 TestFlight 中安装</a>`
         : `<a class="big ${cls}" href="${esc(p.url)}"><svg><use href="#i-cloud"/></svg>下载 Android APK${p.version ? `（${esc(p.version)}）` : ''}</a>`;
-      if (key === 'ios') btn += '<p class="big-meta">请先从 App Store 安装 TestFlight，再点上方按钮加入测试。</p>';
+      if (key === 'ios') btn += '<p class="big-meta">测试蓝牙快速传图。请先安装 TestFlight，再加入测试。</p>';
       const m = meta(p); if (m) btn += `<p class="big-meta">${m}</p>`;
     } else {
       btn = `<span class="big off" role="status">${key === 'ios' ? 'iPhone' : 'Android'} 版即将开放</span>`;
@@ -381,10 +382,13 @@
   }
 
   function render(data) {
-    const order = os === 'android' ? ['android', 'ios'] : ['ios', 'android'];
-    document.getElementById('plats').innerHTML = order.map((k, i) => block(k, data[k] || {}, os !== 'desktop' && i === 0)).join('');  // 深赭只给当前手机对应的平台
-    // 手机上若已上架商店，直接跳转
-    const mine = data[os];
+    const store = data.iosStore;
+    const live = store?.status === 'store' && !!store.url;
+    const ios = (live ? block('ios', store, os === 'ios') : '') +
+      block('ios', data.ios || {}, !live && os === 'ios');
+    const android = block('android', data.android || {}, os === 'android');
+    document.getElementById('plats').innerHTML = os === 'android' ? android + ios : ios + android;
+    const mine = os === 'android' && data.android;
     if (!preview && mine && mine.status === 'store' && mine.url) location.replace(mine.url);
   }
   fetch(preview ? 'latest.preview.json' : 'latest.json', { cache: 'no-store' })
